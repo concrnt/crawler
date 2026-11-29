@@ -1,4 +1,4 @@
-FROM golang:latest AS builder
+FROM golang:1.27 AS builder
 WORKDIR /work
 
 ARG VERSION
@@ -8,14 +8,10 @@ RUN go mod download && go mod verify
 
 COPY ./ ./
 RUN VERSION=${VERSION:-unknown} \
-    go build -ldflags "-s -w -X main.version=${VERSION}" -o concrnt-crawler .
+    CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=${VERSION}" -o concrnt-crawler .
 
-FROM ubuntu:latest AS certificates
-RUN apt-get update && apt-get install -y ca-certificates
-
-FROM ubuntu:latest
+FROM gcr.io/distroless/static-debian13
 
 COPY --from=builder /work/concrnt-crawler /usr/local/bin/concrnt-crawler
-COPY --from=certificates /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
 CMD ["concrnt-crawler"]
