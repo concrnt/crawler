@@ -1,6 +1,6 @@
 module github.com/concrnt/concrnt-crawler
 
-go 1.26.5
+go 1.27.4
 
 require (
 	github.com/concrnt/concrnt v1.12.0
