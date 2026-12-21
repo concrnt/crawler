@@ -6,7 +6,7 @@ require (
 	github.com/concrnt/concrnt v1.12.7
 	github.com/glebarez/sqlite v1.11.0
 	github.com/labstack/echo/v4 v4.16.6
-	github.com/meilisearch/meilisearch-go v0.37.0
+	github.com/meilisearch/meilisearch-go v0.38.1
 	github.com/prometheus/client_golang v1.25.0
 	go.opentelemetry.io/contrib/instrumentation/github.com/labstack/echo/otelecho v0.71.0
 	go.opentelemetry.io/otel v1.48.0
@@ -27,7 +27,7 @@ require (
 	cosmossdk.io/schema v1.1.0 // indirect
 	github.com/DataDog/zstd v1.5.7 // indirect
 	github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime v0.0.0-20251001021608-1fe7b43fc4d6 // indirect
-	github.com/andybalholm/brotli v1.1.1 // indirect
+	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/bytedance/gopkg v0.1.4 // indirect
 	github.com/bytedance/sonic v1.15.5 // indirect
